@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>StageFest Guide</title>
+<meta name="description" content="Theatre, dance and opera festivals worldwide, starting with India: where they are, when they usually happen, and which are on now. Free, works offline.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="StageFest Guide"><meta property="og:title" content="StageFest Guide: theatre and dance festivals">
+<meta property="og:description" content="Theatre, dance and opera festivals worldwide, starting with India: where they are, when they usually happen, and which are on now. Free, works offline.">
+<meta property="og:image" content="https://omshivaprakash.github.io/stagefest-guide/assets/og.jpg?v=2"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="StageFest Guide: 543 theatre and dance festivals, starting with India"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://omshivaprakash.github.io/stagefest-guide/">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://omshivaprakash.github.io/stagefest-guide/assets/og.jpg?v=2"><meta name="twitter:image:alt" content="StageFest Guide: 543 theatre and dance festivals, starting with India">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#86198f">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="StageFest Guide">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="geo.js"></script>
+<script defer src="calendar.js"></script>
+<script defer src="i18n.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="app">
+<header class="fbar">
+  <div class="brand">
+    <b><a class="home" href="./"><img class="lgm" src="assets/logo.svg" alt="" width="24" height="24">StageFest Guide</a></b>
+    <span class="bt">Theatre and dance festivals</span>
+    <span class="bb"><button type="button" class="fsearch" id="open-search">Search</button><button type="button" class="fsearch" id="open-about">About</button></span>
+  </div>
+  <div class="fb-l" id="type-strip" role="group" aria-label="Festival type"></div>
+  <nav class="tabs" id="tabs" aria-label="Guide sections"></nav>
+</header>
+<p class="empty" id="loading" role="status">Loading festivals…</p>
+
+<main class="view" id="overview" hidden>
+  <div class="body">
+    <div class="top">
+      <h1>Theatre and dance festivals, starting with India</h1>
+      <p class="sub">Where theatre, dance, opera and puppetry festivals happen and when they usually run. The world list comes from Wikidata; Indian festivals are added by hand from their own sites and the press.</p>
+      <div class="lsw" role="group" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="kn" lang="kn">ಕನ್ನಡ</button><button type="button" data-lang="hi" lang="hi">हिन्दी</button></div>
+    </div>
+    <div class="kpis" id="home-kpis"></div>
+    <div class="ovrow"><div class="panel ovwhen" id="ov-now"></div><div class="panel ovwhen" id="ov-india"></div></div>
+    <div class="ovlinks">
+      <button type="button" class="hlink" data-go="calendar">Festival calendar: on now and next ›</button>
+      <button type="button" class="hlink" data-go="festivals">Find a festival by country, state or city ›</button>
+      <button type="button" class="hlink" data-go="india">Theatre and dance festivals in India ›</button>
+      <button type="button" class="hlink" data-go="map">World map ›</button>
+      <button type="button" class="hlink" data-go="past">Festivals no longer held ›</button>
+    </div>
+  </div>
+</main>
+
+<main class="view" id="calendar" hidden>
+  <div class="top">
+    <h1>Festival calendar</h1>
+    <p class="sub" id="cal-sub"></p>
+  </div>
+  <div class="body"><div class="calsum" id="cal-summary"></div><div class="calgrid" id="cal-months"></div></div>
+</main>
+
+<main class="view" id="list" hidden>
+  <h1 class="visually-hidden" id="list-title">Festivals</h1>
+  <div class="srow">
+    <label class="grow-1"><span class="visually-hidden">Search</span><input type="search" id="search" placeholder="Search festivals, cities, countries…" autocomplete="off"></label>
+    <label><span class="visually-hidden">Country</span><select id="country"></select></label>
+    <label><span class="visually-hidden">State or province</span><select id="state"></select></label>
+    <label><span class="visually-hidden">City</span><select id="city"></select></label>
+    <label><span class="visually-hidden">Month</span><select id="month"></select></label>
+  </div>
+  <div class="meta-row"><p class="meta" id="count" aria-live="polite"></p><button type="button" class="x" id="reset">Clear</button></div>
+  <div class="body"><div id="results" class="results"></div></div>
+</main>
+
+<main class="view" id="map" hidden>
+  <div class="top"><h1>Where the festivals are</h1><p class="sub" id="map-sub"></p></div>
+  <div class="body"><div class="exgrid"><div class="panel mapwrap" id="map-svg"></div><div class="exbars" id="map-bars"></div></div></div>
+</main>
+
+<main class="view" id="data" hidden>
+  <div class="top"><h1>Data</h1><p class="sub">Where the lists come from and when they were last refreshed. Extractors run weekly on GitHub and only commit when something changed.</p></div>
+  <div class="body"><div class="panel sync"><h5>Data freshness</h5><ul id="sync-list"></ul></div></div>
+</main>
+</div>
+
+<dialog id="detail" aria-labelledby="detail-title"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="detail-content"></div></dialog>
+</body>
+</html>

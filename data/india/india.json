@@ -1,0 +1,267 @@
+{
+ "about": "Indian theatre and dance festivals listed by hand, because Wikidata has few of them. Only the usual month is kept, from the linked source: check the festival before you travel. Add a festival with its city, state, usual month and a source link.",
+ "updated": "2026-12-07",
+ "festivals": [
+  {
+   "id": "bharat-rang-mahotsav",
+   "name": "Bharat Rang Mahotsav",
+   "country": "India",
+   "region": "India",
+   "state": "Delhi",
+   "city": "New Delhi",
+   "types": [
+    "Theatre"
+   ],
+   "month": "January–February",
+   "since": 1999,
+   "url": "https://nsd.gov.in/",
+   "source": "https://en.wikipedia.org/wiki/Bharat_Rang_Mahotsav",
+   "note": "International theatre festival of the National School of Drama, held in Delhi with shows in other cities."
+  },
+  {
+   "id": "itfok",
+   "name": "International Theatre Festival of Kerala",
+   "country": "India",
+   "region": "India",
+   "state": "Kerala",
+   "city": "Thrissur",
+   "types": [
+    "Theatre"
+   ],
+   "month": "February",
+   "since": 2008,
+   "source": "https://en.wikipedia.org/wiki/International_Theatre_Festival_of_Kerala",
+   "note": "Run by Kerala Sangeetha Nataka Akademi in Thrissur."
+  },
+  {
+   "id": "ranga-shankara-festival",
+   "name": "Ranga Shankara Theatre Festival",
+   "country": "India",
+   "region": "India",
+   "state": "Karnataka",
+   "city": "Bengaluru",
+   "types": [
+    "Theatre"
+   ],
+   "month": "October–November",
+   "since": 2004,
+   "url": "https://rangashankara.org/",
+   "source": "https://www.deccanherald.com/amp/story/india%2Fkarnataka%2Fbengaluru%2Franga-shankara-theatre-fest-till-nov-10-3228141",
+   "note": "Annual festival of Ranga Shankara, the Bengaluru theatre founded by Arundhati Nag."
+  },
+  {
+   "id": "aha-theatre-for-children",
+   "name": "AHA! International Theatre for Children Festival",
+   "country": "India",
+   "region": "India",
+   "state": "Karnataka",
+   "city": "Bengaluru",
+   "types": [
+    "Theatre",
+    "Children and youth"
+   ],
+   "month": "July",
+   "url": "https://rangashankara.org/",
+   "source": "https://www.deccanherald.com/india/karnataka/bengaluru/bengaluru-kids-theatre-fest-returns-for-16th-edition-from-july-18-25-4068150",
+   "note": "Ranga Shankara's festival of theatre for young audiences."
+  },
+  {
+   "id": "bahuroopi",
+   "name": "Bahuroopi National Theatre Festival",
+   "country": "India",
+   "region": "India",
+   "state": "Karnataka",
+   "city": "Mysuru",
+   "types": [
+    "Theatre"
+   ],
+   "month": "January",
+   "source": "https://www.deccanherald.com/india/karnataka/mysuru/bahuroopi-national-theatre-festival-to-be-held-from-january-11-to-18-in-mysuru-3854149",
+   "note": "Rangayana repertory's national theatre festival in Mysuru."
+  },
+  {
+   "id": "prithvi-festival",
+   "name": "Prithvi Theatre Festival",
+   "country": "India",
+   "region": "India",
+   "state": "Maharashtra",
+   "city": "Mumbai",
+   "types": [
+    "Theatre"
+   ],
+   "month": "November",
+   "since": 1983,
+   "url": "https://prithvitheatre.org/",
+   "source": "https://www.mumbaitheatreguide.com/dramas/Articles/25/oct/prithvi-theatre-festival-2025-announced.asp",
+   "note": "Prithvi Theatre's anniversary festival in Juhu, marking the theatre's opening in November 1978."
+  },
+  {
+   "id": "nandikar-ntf",
+   "name": "Nandikar National Theatre Festival",
+   "country": "India",
+   "region": "India",
+   "state": "West Bengal",
+   "city": "Kolkata",
+   "types": [
+    "Theatre"
+   ],
+   "month": "December",
+   "since": 1984,
+   "url": "https://nandikar.net/",
+   "source": "https://en.wikipedia.org/wiki/Nandikar%27s_National_Theatre_Festival",
+   "note": "Held by the Kolkata group Nandikar, mainly at the Academy of Fine Arts.",
+   "wikidata": "Q6963316"
+  },
+  {
+   "id": "kalidas-samaroh",
+   "name": "Akhil Bharatiya Kalidas Samaroh",
+   "country": "India",
+   "region": "India",
+   "state": "Madhya Pradesh",
+   "city": "Ujjain",
+   "types": [
+    "Theatre",
+    "Dance"
+   ],
+   "month": "October–November",
+   "since": 1958,
+   "source": "https://www.mptourism.com/kalidas-samaroh-ujjain.htm",
+   "note": "Festival of Sanskrit drama, dance and music in honour of Kalidasa."
+  },
+  {
+   "id": "khajuraho-dance",
+   "name": "Khajuraho Dance Festival",
+   "country": "India",
+   "region": "India",
+   "state": "Madhya Pradesh",
+   "city": "Khajuraho",
+   "types": [
+    "Dance"
+   ],
+   "month": "February",
+   "since": 1975,
+   "source": "https://www.incredibleindia.gov.in/en/festivals-and-events/madhya-pradesh/khajuraho-dance-festival",
+   "note": "Indian classical dance in front of the Khajuraho temples.",
+   "wikidata": "Q6399152"
+  },
+  {
+   "id": "konark-dance",
+   "name": "Konark Dance Festival",
+   "country": "India",
+   "region": "India",
+   "state": "Odisha",
+   "city": "Konark",
+   "types": [
+    "Dance"
+   ],
+   "month": "December",
+   "since": 1989,
+   "source": "https://en.wikipedia.org/wiki/Konark_Dance_Festival",
+   "note": "Classical dance at the open-air theatre beside the Sun Temple.",
+   "wikidata": "Q6428828"
+  },
+  {
+   "id": "mukteswar-dance",
+   "name": "Mukteswar Dance Festival",
+   "country": "India",
+   "region": "India",
+   "state": "Odisha",
+   "city": "Bhubaneswar",
+   "types": [
+    "Dance"
+   ],
+   "month": "January",
+   "source": "https://www.incredibleindia.gov.in/en/festivals-and-events/odisha/rath-yatra/mukteswar-dance-festival",
+   "note": "Odissi dance at the Mukteswar temple."
+  },
+  {
+   "id": "natyanjali",
+   "name": "Natyanjali Dance Festival",
+   "country": "India",
+   "region": "India",
+   "state": "Tamil Nadu",
+   "city": "Chidambaram",
+   "types": [
+    "Dance"
+   ],
+   "month": "February–March",
+   "since": 1981,
+   "source": "https://en.wikipedia.org/wiki/Natyanjali",
+   "note": "Dancers offer performances to Nataraja at the Chidambaram temple around Maha Shivaratri.",
+   "wikidata": "Q6981039"
+  },
+  {
+   "id": "mamallapuram-dance",
+   "name": "Mamallapuram Dance Festival (Indian Dance Festival)",
+   "country": "India",
+   "region": "India",
+   "state": "Tamil Nadu",
+   "city": "Mamallapuram",
+   "types": [
+    "Dance"
+   ],
+   "month": "December–January",
+   "since": 1992,
+   "source": "https://tamilnadutourism.tn.gov.in/events/indian-dance-festival",
+   "note": "Classical and folk dance against the Arjuna's Penance rock relief."
+  },
+  {
+   "id": "chennai-margazhi",
+   "name": "Chennai December Season (Margazhi)",
+   "country": "India",
+   "region": "India",
+   "state": "Tamil Nadu",
+   "city": "Chennai",
+   "types": [
+    "Dance"
+   ],
+   "month": "December–January",
+   "since": 1927,
+   "source": "https://en.wikipedia.org/wiki/Madras_Music_Season",
+   "note": "Season of Carnatic music and classical dance across Chennai's sabhas."
+  },
+  {
+   "id": "modhera-dance",
+   "name": "Modhera Dance Festival (Uttarardh Mahotsav)",
+   "country": "India",
+   "region": "India",
+   "state": "Gujarat",
+   "city": "Modhera",
+   "types": [
+    "Dance"
+   ],
+   "month": "January",
+   "since": 1992,
+   "source": "https://gujarattourism.com/fair-and-festival/modhera-dance-festival.html",
+   "note": "Classical dance at the Modhera Sun Temple after Makar Sankranti."
+  },
+  {
+   "id": "pattadakal-dance",
+   "name": "Pattadakal Dance Festival",
+   "country": "India",
+   "region": "India",
+   "state": "Karnataka",
+   "city": "Pattadakal",
+   "types": [
+    "Dance"
+   ],
+   "month": "January–February",
+   "source": "https://karnatakatourism.org/en/events/pattadakallu-dance-festival",
+   "note": "Classical dance at the Pattadakal temple group, a World Heritage Site."
+  },
+  {
+   "id": "nishagandhi-dance",
+   "name": "Nishagandhi Dance Festival",
+   "country": "India",
+   "region": "India",
+   "state": "Kerala",
+   "city": "Thiruvananthapuram",
+   "types": [
+    "Dance"
+   ],
+   "month": "January",
+   "source": "https://en.wikipedia.org/wiki/Nishagandhi_Dance_Festival",
+   "note": "Kerala Tourism's week of classical dance at the Nishagandhi open-air auditorium."
+  }
+ ]
+}

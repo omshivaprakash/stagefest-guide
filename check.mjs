@@ -19,4 +19,5 @@ for (const f of india?.festivals || []) if (!f.source) fail(`${f.id}: hand-liste
 for (const file of ['app.js', 'calendar.js', 'geo.js', 'i18n.js', 'sw.js']) if (fs.existsSync(file)) execFileSync(process.execPath, ['--check', file]);
 const sync = read('sync.json');
 for (const s of sync?.sources || []) if (!s.id || !s.label) fail(`sync.json row without id or label`);
-console.log(`${all.length} festivals checked (${world?.count ?? 0} from Wikidata, ${india?.festivals?.length ?? 0} hand-listed for India)`);
+const merged = new Set((india?.festivals || []).map(f => f.wikidata).filter(Boolean));
+console.log(`${all.length - (world?.festivals || []).filter(f => merged.has(f.id)).length} festivals checked (${world?.count ?? 0} from Wikidata, ${india?.festivals?.length ?? 0} hand-listed for India)`);
