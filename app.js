@@ -287,6 +287,7 @@ async function start() {
     section('Your privacy', 'No account, no tracking, no analytics and no cookies. Links to festival sites open only when you tap them.');
     section('Use it as an app', 'Add it to your home screen from your browser’s menu. It works offline once you have visited.');
     section('Corrections and contact', 'Spotted a mistake, or know a festival that is missing? ', [`${G}/issues/new`, 'Open an issue on GitHub'], '. Also see ', ['https://omshivaprakash.github.io/filmfest-guide/', 'FilmFest Guide'], ' and ', ['https://omshivaprakash.github.io/litfest-speaker-guide/', 'LitFest Guide'], '.');
+    section('Idea and credit', 'The idea for this guide, its direction and what goes into it come from ', ['https://omshivaprakash.github.io/', 'omshivaprakash'], '. Having the idea counts as much as building the site or gathering the data: each is an equal contribution, and each is credited. The facts themselves come from the people who record festivals on Wikidata and Wikipedia, from the festivals’ own published programmes, and from everyone who sends a correction.');
     section('', 'Code and data: ', [G, 'github.com/omshivaprakash/stagefest-guide'], ' · Built by ', ['https://omshivaprakash.github.io/', 'omshivaprakash'], '.');
     content.append(about);
   }
