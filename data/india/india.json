@@ -109,22 +109,8 @@
    "since": 1984,
    "url": "https://nandikar.net/",
    "source": "https://en.wikipedia.org/wiki/Nandikar%27s_National_Theatre_Festival",
-   "note": "Held by the Kolkata group Nandikar, mainly at the Academy of Fine Arts."
-  },
-  {
-   "id": "meta",
-   "name": "Mahindra Excellence in Theatre Awards (META)",
-   "country": "India",
-   "region": "India",
-   "state": "Delhi",
-   "city": "New Delhi",
-   "types": [
-    "Theatre"
-   ],
-   "month": "March",
-   "since": 2006,
-   "source": "https://en.wikipedia.org/wiki/Mahindra_Excellence_in_Theatre_Awards",
-   "note": "Festival of the nominated plays followed by the awards night."
+   "note": "Held by the Kolkata group Nandikar, mainly at the Academy of Fine Arts.",
+   "wikidata": "Q6963316"
   },
   {
    "id": "kalidas-samaroh",
@@ -137,9 +123,9 @@
     "Theatre",
     "Dance"
    ],
-   "month": "November",
+   "month": "October–November",
    "since": 1958,
-   "source": "https://en.wikipedia.org/wiki/Kalidas_Samaroh",
+   "source": "https://www.mptourism.com/kalidas-samaroh-ujjain.htm",
    "note": "Festival of Sanskrit drama, dance and music in honour of Kalidasa."
   },
   {
@@ -155,7 +141,8 @@
    "month": "February",
    "since": 1975,
    "source": "https://www.incredibleindia.gov.in/en/festivals-and-events/madhya-pradesh/khajuraho-dance-festival",
-   "note": "Indian classical dance in front of the Khajuraho temples."
+   "note": "Indian classical dance in front of the Khajuraho temples.",
+   "wikidata": "Q6399152"
   },
   {
    "id": "konark-dance",
@@ -170,7 +157,8 @@
    "month": "December",
    "since": 1989,
    "source": "https://en.wikipedia.org/wiki/Konark_Dance_Festival",
-   "note": "Classical dance at the open-air theatre beside the Sun Temple."
+   "note": "Classical dance at the open-air theatre beside the Sun Temple.",
+   "wikidata": "Q6428828"
   },
   {
    "id": "mukteswar-dance",
@@ -199,11 +187,12 @@
    "month": "February–March",
    "since": 1981,
    "source": "https://en.wikipedia.org/wiki/Natyanjali",
-   "note": "Dancers offer performances to Nataraja at the Chidambaram temple around Maha Shivaratri."
+   "note": "Dancers offer performances to Nataraja at the Chidambaram temple around Maha Shivaratri.",
+   "wikidata": "Q6981039"
   },
   {
    "id": "mamallapuram-dance",
-   "name": "Mamallapuram Dance Festival",
+   "name": "Mamallapuram Dance Festival (Indian Dance Festival)",
    "country": "India",
    "region": "India",
    "state": "Tamil Nadu",
@@ -213,7 +202,7 @@
    ],
    "month": "December–January",
    "since": 1992,
-   "source": "https://en.wikipedia.org/wiki/Mamallapuram_Dance_Festival",
+   "source": "https://tamilnadutourism.tn.gov.in/events/indian-dance-festival",
    "note": "Classical and folk dance against the Arjuna's Penance rock relief."
   },
   {
@@ -243,7 +232,7 @@
    ],
    "month": "January",
    "since": 1992,
-   "source": "https://en.wikipedia.org/wiki/Modhera_Dance_Festival",
+   "source": "https://gujarattourism.com/fair-and-festival/modhera-dance-festival.html",
    "note": "Classical dance at the Modhera Sun Temple after Makar Sankranti."
   },
   {

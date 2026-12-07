@@ -90,7 +90,8 @@ async function start() {
   }
   const byLinks = (a, b) => Boolean(b.hand) - Boolean(a.hand) || (b.links || 0) - (a.links || 0);
   const onNow = records => records.filter(record => ['now', 'month'].includes(record.when?.status)).sort(byLinks);
-  const comingNext = records => records.filter(record => record.when?.status === 'next').sort((a, b) => a.when.start - b.when.start || byLinks(a, b));
+  // Only usual months are known, so a festival whose month has passed this year is "next" again from next year's month.
+  const comingNext = records => { const today = new Date(); return records.filter(record => record.when && record.when.status !== 'month' && record.when.start > today).sort((a, b) => a.when.start - b.when.start || byLinks(a, b)); };
 
   function renderOverview() {
     const records = typed();

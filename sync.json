@@ -1,7 +1,7 @@
 {
   "about": "Data freshness shown on the Data tab. One entry per source. Hand lists carry `updated` here; a scheduled extractor in tools/extractors/<id>/ leaves it out, and the shared workflow stamps data/<id>/sync.json whenever new data lands.",
   "sources": [
-    { "id": "india", "label": "Indian theatre and dance festivals, listed by hand with a source for each usual month", "updated": "2026-12-07", "records": 18, "schedule": "by hand" },
+    { "id": "india", "label": "Indian theatre and dance festivals, listed by hand with a source for each usual month", "updated": "2026-12-07", "records": 17, "schedule": "by hand" },
     { "id": "festivals", "label": "World theatre, dance, opera and puppetry festivals from Wikidata, with opening lines from Wikipedia", "schedule": "weekly" }
   ]
 }
