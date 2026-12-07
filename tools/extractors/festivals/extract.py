@@ -110,11 +110,12 @@ def fetch(cache):
     json.dump(sparql('SELECT ?l ?c WHERE { ?k wdt:P31 wd:Q6256 ; wdt:P625 ?c ; rdfs:label ?l . FILTER(LANG(?l)="en") }'), open(f'{cache}/countries.json', 'w'))
     json.dump(sparql('SELECT ?l ?contLabel WHERE { ?k wdt:P31 wd:Q6256 ; wdt:P30 ?cont ; rdfs:label ?l . FILTER(LANG(?l)="en") SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }'), open(f'{cache}/continents.json', 'w'))
 
-    # Wikipedia: the opening sentences, 20 titles per request.
+    # Wikipedia: the intro of each article, 20 titles per request.
+    # shortcut: English Wikipedia only (about 200 festivals); other languages' intros would add months for the rest.
     by_title, info = {t: q for q, t in wiki.items()}, {}
     titles = list(by_title)
     for i in range(0, len(titles), 20):
-        body = get('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', prop='extracts', exintro=1, explaintext=1, exsentences=3, redirects=1, format='json', formatversion=2, titles='|'.join(titles[i:i + 20]))))
+        body = get('https://en.wikipedia.org/w/api.php?' + urllib.parse.urlencode(dict(action='query', prop='extracts', exintro=1, explaintext=1, redirects=1, format='json', formatversion=2, titles='|'.join(titles[i:i + 20]))))
         query = json.loads(body).get('query', {}) if body else {}
         renamed = {x['to']: x['from'] for x in query.get('normalized', []) + query.get('redirects', [])}
         for page in query.get('pages', []):
@@ -142,12 +143,25 @@ def usual_month(dates):
 
 
 def month_in_text(text):
-    """A usual month stated in a Wikipedia intro ("held annually in July", "takes place every August"), else None."""
+    """The usual month(s) stated in a Wikipedia intro ("held annually in July", "from June to September"), else None.
+    Only present-tense sentences about a recurring event count; a month followed by a year ("July 12, 1955") is a one-off."""
     names = '|'.join(MONTHS)
-    found = re.search(rf'\b(?:held|takes? place|is staged|runs|organi[sz]ed|celebrated)\b[^.]{{0,40}}?\b(?:in|during|every|each|from) (?:early |mid-?|late |the month of )?({names})(?:\s*(?:to|and|–|-|through|until)\s*(?:early |mid-?|late )?({names}))?\b', text or '')
-    if not found:
-        return None
-    return found[1] if not found[2] or found[2] == found[1] else f'{found[1]}–{found[2]}'
+    for sentence in re.split(r'(?<=[.;])\s+', text or ''):
+        if not re.search(r'\b(annual|annually|every|each|yearly|is held|are held|takes? place|operates|runs|starts|is staged|performing|held for)\b', sentence, re.I):
+            continue
+        if re.search(r'\b(was|were) (held|staged)|\btook place|\boperated\b|\bfounded|\bestablished|\bopened\b', sentence, re.I):
+            continue
+        found = [m[1] for m in re.finditer(rf'\b({names})\b(?!\s*\d{{0,2}},?\s*\d{{4}})', sentence) if not re.search(r'\d{4}\s*$', sentence[:m.start()])]
+        if found:
+            first, last = min(found, key=found.index), found[-1]
+            return first if first == last else f'{first}–{last}'
+    return None
+
+
+def is_festival(row):
+    """Single editions slip past Wikidata's edition checks ("2019 Urdd National Eisteddfod"), and most local
+    eisteddfodau are one-off Welsh music and poetry meetings, so keep only those with an English article."""
+    return not re.search(r'\b(1[6-9]|20)\d\d\b', row['name']) and not ('eisteddfod' in row['name'].lower() and 'wiki' not in row)
 
 
 assert usual_month(['2020-02-10T00:00:00Z', '2021-02-11T00:00:00Z', '2022-03-01T00:00:00Z']) == 'February'
@@ -155,6 +169,11 @@ assert usual_month(['2020-01-01T00:00:00Z', '2021-01-01T00:00:00Z']) is None
 assert month_in_text('The festival is held annually in July in Avignon.') == 'July'
 assert month_in_text('It takes place every year from late August to September.') == 'August–September'
 assert month_in_text('It was founded in May 1947.') is None
+assert month_in_text('It has been held every year between March and June in the Festival Hall.') == 'March–June'
+assert month_in_text('It is held every year between 10 July and 25 August.') == 'July–August'
+assert month_in_text('The program opened on July 12, 1955, and runs each summer.') is None
+assert month_in_text('The theatre operated from December 2006 through November 2007.') is None
+assert month_in_text('It takes place in the Dean Crowe Theatre, Athlone, each May.') == 'May'
 
 
 def founded_in(text):
@@ -238,7 +257,7 @@ def build(cache, root=None):
         page = wp.get(key, {})
         text = page.get('extract', '').strip()
         if text and page.get('title') not in (row.get('city'), row['country']):
-            about[key] = text
+            about[key] = ' '.join(re.split(r'(?<=[.!?])\s+', text)[:3])  # the full intro is searched for a month; three sentences are shown
             row['wiki'] = 'https://en.wikipedia.org/wiki/' + urllib.parse.quote(page['title'].replace(' ', '_'))
         elif key in wiki:
             row['wiki'] = 'https://en.wikipedia.org/wiki/' + urllib.parse.quote(wiki[key].replace(' ', '_'))
@@ -256,7 +275,8 @@ def build(cache, root=None):
         ended = value(b, 'ended')
         if ended and int(ended) <= now:
             row['status'], row['ended'] = 'defunct', int(ended)
-        result.append(row)
+        if is_festival(row):
+            result.append(row)
     result.sort(key=lambda r: (-r['links'], r['name']))
     # A scheduled run that lost batches to rate limits must not shrink the published list.
     previous = os.path.join(root, 'festivals.json')
